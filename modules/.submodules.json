@@ -2,12 +2,15 @@
   "parentModules": {
     "userId": [
       "33acrossIdSystem",
+      "abtshieldIdSystem",
+      "acxiomRealIdSystem",
       "admixerIdSystem",
       "adqueryIdSystem",
       "adplusIdSystem",
       "adriverIdSystem",
       "adtelligentIdSystem",
       "amxIdSystem",
+      "anonymisedIdSystem",
       "ceeIdSystem",
       "connectIdSystem",
       "criteoIdSystem",
@@ -27,6 +30,7 @@
       "idxIdSystem",
       "imuIdSystem",
       "intentIqIdSystem",
+      "jixieIdSystem",
       "justIdSystem",
       "kinessoIdSystem",
       "liveIntentIdSystem",
@@ -51,6 +55,7 @@
       "pubmaticIdSystem",
       "rediadsIdSystem",
       "rewardedInterestIdSystem",
+      "sevioIdSystem",
       "sharedIdSystem",
       "startioIdSystem",
       "taboolaIdSystem",
@@ -61,7 +66,6 @@
       "unifiedIdSystem",
       "utiqIdSystem",
       "utiqMtpIdSystem",
-      "verizonMediaIdSystem",
       "yandexIdSystem",
       "zeotapIdPlusIdSystem"
     ],
@@ -74,9 +78,8 @@
       "adlooxRtdProvider",
       "adlaneRtdProvider",
       "adnuntiusRtdProvider",
-      "agenticAudienceAdapter",
+      "agenticAudienceRtdProvider",
       "airgridRtdProvider",
-      "akamaiDapRtdProvider",
       "anonymisedRtdProvider",
       "arcspanRtdProvider",
       "azerionedgeRtdProvider",
@@ -98,16 +101,18 @@
       "greenbidsRtdProvider",
       "growthCodeRtdProvider",
       "hadronRtdProvider",
+      "humansecurityMalvDefenseRtdProvider",
       "humansecurityRtdProvider",
       "iasRtdProvider",
       "insuradsRtdProvider",
       "imRtdProvider",
-      "intersectionRtdProvider",
       "jwplayerRtdProvider",
       "liveIntentRtdProvider",
+      "mantisRtdProvider",
       "mediafilterRtdProvider",
       "medianetRtdProvider",
       "mgidRtdProvider",
+      "mileRtdProvider",
       "mobianRtdProvider",
       "neuwoRtdProvider",
       "nodalsAiRtdProvider",
@@ -131,8 +136,11 @@
       "sirdataRtdProvider",
       "symitriDapRtdProvider",
       "timeoutRtdProvider",
+      "transfonSecurityRtdProvider",
       "weboramaRtdProvider",
-      "wurflRtdProvider"
+      "wurflRtdProvider",
+      "encypherRtdProvider",
+      "stackupRtdProvider"
     ],
     "fpdModule": [
       "validationFpdModule",
@@ -142,6 +150,9 @@
       "jwplayerVideoProvider",
       "videojsVideoProvider",
       "adplayerproVideoProvider"
+    ],
+    "genericAnalyticsAdapter": [
+      "genericAnalyticsSkinnyEvents"
     ]
   }
 }

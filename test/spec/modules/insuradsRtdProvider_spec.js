@@ -1,5 +1,5 @@
-import { insuradsRtdProvider } from 'modules/insuradsRtdProvider.js';
-import * as ajax from 'src/ajax.js';
+import * as refererDetection from 'src/refererDetection.js';
+import { dep, insuradsRtdProvider } from 'modules/insuradsRtdProvider.js';
 import { config } from 'src/config.js';
 
 const sampleConfig = {
@@ -21,7 +21,7 @@ describe('insuradsRtdProvider', function () {
 
   beforeEach(function () {
     config.resetConfig();
-    fetchStub = sinon.stub(ajax, 'fetch');
+    fetchStub = sinon.stub(dep, 'fetch');
   });
 
   afterEach(function () {
@@ -169,5 +169,35 @@ describe('insuradsRtdProvider', function () {
 
       expect(insuradsRtdProvider.init(sampleConfig)).to.be.true;
     });
+  });
+});
+
+describe('insuradsRtdProvider page URL', function () {
+  let sandbox;
+  beforeEach(function () {
+    sandbox = sinon.createSandbox();
+  });
+  afterEach(function () {
+    sandbox.restore();
+    config.resetConfig();
+  });
+  function stubFrameLocation() {
+    sandbox.stub(refererDetection, 'getRefererInfo').returns({ frameLocation: 'https://frame.example/article?id=1', page: 'https://page.example/', ref: 'https://ref.example/' });
+  }
+
+  function sentUrl() {
+    const fetchStub = sandbox.stub(dep, 'fetch').resolves({ ok: true, json: () => Promise.resolve({ keyValues: {} }) });
+    insuradsRtdProvider.init({ params: { publicId: 'pub' } });
+    return new URL(fetchStub.getCall(0).args[0]).searchParams.get('url');
+  }
+
+  it('sends refererInfo.frameLocation', function () {
+    stubFrameLocation();
+    expect(sentUrl()).to.equal('https://frame.example/article?id=1');
+  });
+
+  it('sends only the origin when transmitPageDetail is denied', function () {
+    config.setConfig({ pageDetail: { reduce: true } });
+    expect(sentUrl()).to.equal(window.location.origin + '/');
   });
 });

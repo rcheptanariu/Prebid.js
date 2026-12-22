@@ -1,6 +1,9 @@
 import { submodule } from '../src/hook.js';
-import { logInfo } from '../src/utils.js'
+import { logInfo } from '../src/utils.js';
 import { fetch } from '../src/ajax.js';
+import { getRefererInfo } from '../src/refererDetection.js';
+import { activityParams } from '../src/activities/activityParams.js';
+import { MODULE_TYPE_RTD } from '../src/activities/modules.js';
 import type { RtdProviderSpec } from './rtdModule/spec.ts';
 
 /**
@@ -16,6 +19,10 @@ const GVLID = 596;
 // Internal state to store keyValues
 let keyValues = {};
 let apiCallPromise = Promise.resolve();
+
+export const dep = {
+  fetch
+};
 
 declare module './rtdModule/spec.ts' {
   interface ProviderConfig {
@@ -84,10 +91,10 @@ export const insuradsRtdProvider: RtdProviderSpec<'insuradsRtd'> = {
 };
 
 async function makeApiCall(publicId: string) {
-  const currentUrl = encodeURIComponent(location.href);
+  const currentUrl = encodeURIComponent(getRefererInfo(activityParams(MODULE_TYPE_RTD, MODULE_NAME)).frameLocation);
 
   try {
-    const response = await fetch(`${ENDPOINT}/${publicId}?url=${currentUrl}`, {
+    const response = await dep.fetch(`${ENDPOINT}/${publicId}?url=${currentUrl}`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json'
